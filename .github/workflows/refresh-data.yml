@@ -1,0 +1,29 @@
+name: Refresh HHS breach data
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/fetch_hhs.py
+      - .github/workflows/refresh-data.yml
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python scripts/fetch_hhs.py
+      - name: Save the data to the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hhs_breaches.csv HHS_raw_archive_export.csv HHS_raw_under_investigation_export.csv data_snapshot.txt
+          git diff --cached --quiet || git commit -m "Save HHS breach data snapshot"
+          git push
