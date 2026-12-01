@@ -1,0 +1,6 @@
+HHS OCR breach portal export: 2026-12-01 23:36 UTC
+Archive reports: 7433
+Under Investigation reports: 683
+Submitted 2020-2025 (both lists): 4394
+After removing exact duplicates: 4392
+hhs_breaches.csv sha256: a03845b5f53f11527b9828f47ac1a32bc32f24ea3fd396959c2a71218892e3e1
