@@ -12,8 +12,9 @@ Team: Rami Smadi, Leith Smadi, Nauman Sadaqat · CYBR/FIN/RMIS 4354 Cybersecurit
 3. **Server hacks, not phishing:** 84% of vendor breaches were hacking (vs 76%) and 72% hit network servers (vs 53%); email was 14% (vs 32%).
 
 ## Dashboard features
-- Year-range slider, "exclude Change Healthcare" switch, breach-type filter, metric toggle, adjustable "large breach" threshold, organization search, CSV download
-- Charts: concentration gap, year-by-year trend, breach-size ladder, where the data was stored
+- Year-range slider, "exclude Change Healthcare" switch, breach-type filter, metric toggle (people / breaches / vendor share %), adjustable "large breach" threshold, entity-type and state slicer, organization search, CSV download
+- Charts: concentration gap, year-by-year trend (including vendor share by year), breach-size ladder, where the data was stored, which organizations drive the vendor totals, where vendors show up most
+- Median-size comparison with a 95% bootstrap interval (the typical vendor breach is not clearly bigger than an in-house one)
 
 ## Data
 - Source: [HHS Office for Civil Rights Breach Portal](https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf), current and archived HIPAA breach reports, exported Dec 1, 2026.
@@ -26,4 +27,4 @@ Team: Rami Smadi, Leith Smadi, Nauman Sadaqat · CYBR/FIN/RMIS 4354 Cybersecurit
 Only breaches of 500+ people; counts are not probabilities; people affected is summed across reports (double counting); self-reported early estimates; the vendor field is yes/no only; patterns, not causes.
 
 ## Run it
-Deployed on Streamlit Community Cloud. Locally: `pip install -r requirements.txt` then `streamlit run app.py`.
+Deployed on Streamlit Community Cloud. A scheduled workflow (`.github/workflows/keepalive.yml`, every 8 hours) opens the app in a browser so it does not sleep; it can also be run by hand from the Actions tab. Locally: `pip install -r requirements.txt` then `streamlit run app.py`.
